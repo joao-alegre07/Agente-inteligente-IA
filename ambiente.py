@@ -1,7 +1,7 @@
 import random
 
 class Ambiente:
-    def _init_(self):
+    def __init__(self):
         self.status = {
             'A': random.choice(['Limpo', 'Sujo']),
             'B': random.choice(['Limpo', 'Sujo']),
@@ -19,4 +19,11 @@ class Ambiente:
         elif acao == 'MoverDireita':
             self.posicao_agente = 'B'
 
-    
+def agente_reativo_simples(percepcao):
+    posicao, status = percepcao
+    if status == 'Sujo':
+        return 'Aspirar'
+    elif posicao == 'A':
+        return 'MoverDireita'
+    elif posicao == 'B':
+        return 'MoverEsquerda'
